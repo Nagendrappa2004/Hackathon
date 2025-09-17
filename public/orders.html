@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order History</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; margin:0; padding:0; }
+    .navbar { background:#2ecc71; padding:12px 20px; display:flex; justify-content:center; gap:20px; box-shadow:0 2px 5px rgba(0,0,0,0.2);}
+    .navbar a { color:white; text-decoration:none; font-size:16px; font-weight:bold;}
+    .navbar a:hover { text-decoration:underline;}
+    #cart-count { background:#e74c3c; color:white; font-size:12px; padding:3px 7px; border-radius:50%; margin-left:6px; }
+    .container { max-width:900px; margin:40px auto; background:white; padding:20px 30px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+    h2 { color:#27ae60; }
+    .filters { display:flex; justify-content:space-between; margin-bottom:15px; flex-wrap:wrap; gap:10px; }
+    .filters input, .filters select { padding:6px 10px; border-radius:6px; border:1px solid #ccc; min-width:150px;}
+    .order { border:1px solid #ddd; border-radius:8px; padding:15px; margin-bottom:20px; transition:all 0.3s ease;}
+    .order.recent { border-color:#27ae60; box-shadow:0 2px 10px rgba(39,174,96,0.2); background:#eafaf1;}
+    .order h3 { margin-top:0; color:#2c3e50; display:flex; justify-content:space-between; align-items:center;}
+    table { width:100%; border-collapse:collapse; margin-top:10px; }
+    th, td { padding:8px; text-align:center; border-bottom:1px solid #ddd;}
+    .no-orders { text-align:center; font-size:18px; color:#888;}
+    .btn-cancel { background:#e74c3c; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer; font-size:14px;}
+    .btn-cancel:hover { background:#c0392b; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy</a>
+    <a href="cart.html">Cart 🛒 <span id="cart-count">0</span></a>
+    <a href="checkout.html">Checkout</a>
+    <a href="orders.html">Orders</a>
+  </nav>
+
+  <div class="container">
+    <h2>Order History</h2>
+    <div class="filters">
+      <input type="text" id="searchName" placeholder="Search by Name">
+      <select id="filterPayment">
+        <option value="">All Payment Methods</option>
+        <option value="COD">Cash on Delivery</option>
+        <option value="Card">Card</option>
+        <option value="UPI">UPI</option>
+      </select>
+      <button onclick="renderOrders()">Apply</button>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+
+  <script>
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let count = cart.reduce((sum, item) => sum + Number(item.quantity), 0);
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    function renderOrders() {
+      let orders = JSON.parse(localStorage.getItem('orders')) || [];
+      let container = document.getElementById('ordersList');
+      container.innerHTML = "";
+
+      let searchName = document.getElementById('searchName').value.toLowerCase();
+      let filterPayment = document.getElementById('filterPayment').value;
+
+      let filteredOrders = orders.map((order, i) => ({...order, originalIndex: i}))
+        .filter(order => order.name.toLowerCase().includes(searchName) && (filterPayment === "" || order.payment === filterPayment));
+
+      if (filteredOrders.length === 0) {
+        container.innerHTML = '<p class="no-orders">No orders found.</p>';
+        return;
+      }
+
+      filteredOrders.forEach((order, index) => {
+        let div = document.createElement('div');
+        div.className = "order";
+        if (index === 0) div.classList.add("recent");
+
+        let itemsHTML = "";
+        order.items.forEach(item => {
+          itemsHTML += `
+            <tr>
+              <td>${item.name}</td>
+              <td>₹${item.price.toFixed(2)}</td>
+              <td>${item.quantity}</td>
+              <td>₹${(item.price*item.quantity).toFixed(2)}</td>
+            </tr>
+          `;
+        });
+
+        div.innerHTML = `
+          <h3>
+            Order #${index+1} - ${order.date}
+            <button class="btn-cancel" onclick="cancelOrder(${order.originalIndex})">Cancel Order</button>
+          </h3>
+          <p><strong>Name:</strong> ${order.name}</p>
+          <p><strong>Phone:</strong> ${order.phone}</p>
+          <p><strong>Address:</strong> ${order.address}</p>
+          <p><strong>Payment:</strong> ${order.payment}</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Price (₹)</th>
+                <th>Qty</th>
+                <th>Subtotal (₹)</th>
+              </tr>
+            </thead>
+            <tbody>${itemsHTML}</tbody>
+          </table>
+          <p><strong>Total:</strong> ₹${order.total.toFixed(2)}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function cancelOrder(originalIndex) {
+      if (!confirm("Are you sure you want to cancel this order?")) return;
+      let orders = JSON.parse(localStorage.getItem('orders')) || [];
+      orders.splice(originalIndex, 1);
+      localStorage.setItem('orders', JSON.stringify(orders));
+      renderOrders();
+    }
+
+    updateCartCount();
+    renderOrders();
+  </script>
+</body>
+</html>

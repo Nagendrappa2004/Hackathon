@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hackthon Project</title>
+<link rel="icon" type="image/x-icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">Crop Connect</div>
+  <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#buy">Buy</a></li>
+      <li><a href="buy.html">Sell</a></li>
+      <li><a href="#">Profile</a></li>
+      <li><a href="cart.html">Cart</a></li>  
+      <li><a href="#">News</a></li>
+  </ul>
+  <div class="search-bar">
+      <input type="text" placeholder="Search...">
+      <button type="submit">Search</button>
+  </div>
+</nav>
+
+<!-- Slideshow -->
+<div class="slideshow-container">
+  <div class="mySlides fade"><div class="numbertext">1 / 3</div><img src="sl1.jpeg" style="width:100%"><div class="text">Vegitables</div></div>
+  <div class="mySlides fade"><div class="numbertext">2 / 3</div><img src="sl2.jpg" style="width:100%"><div class="text">Fruits</div></div>
+  <div class="mySlides fade"><div class="numbertext">3 / 3</div><img src="WELCOME_20241030_015036_0000.jpg" style="width:100%"><div class="text">Crop Coders</div></div>
+</div>
+<br>
+<div style="text-align:center">
+  <span class="dot"></span> 
+  <span class="dot"></span> 
+  <span class="dot"></span> 
+</div>
+
+<script>
+let slideIndex = 0;
+function showSlides() {
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";  
+  slideIndex++;
+  if (slideIndex > slides.length) slideIndex = 1;    
+  for (let i = 0; i < dots.length; i++) dots[i].className = dots[i].className.replace(" active", "");
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+  setTimeout(showSlides, 2000);
+}
+showSlides();
+</script>
+
+<!-- Buy / Products Section -->
+<div id="buy">
+  <div class="product-container" id="product-list">
+
+    <!-- ALL ORIGINAL PRODUCTS -->
+    <div class="product-card">
+        <div class="sale-badge">SALE</div>
+        <img src="kiwi.jpeg" alt="Fresh Kiwi" class="product-image">
+        <div class="product-title">Fresh Kiwi</div>
+        <div class="product-price">₹200/KG</div>
+        <button onclick="addToCart('Fresh Kiwi', 200)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="sale-badge">SALE</div>
+        <img src="coffe.jpeg" alt="coffe" class="product-image">
+        <div class="product-title">Roast Ground Coffee</div>
+        <div class="product-price">₹890/KG</div>
+        <button onclick="addToCart('Roast Ground Coffee', 890)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="sale-badge">SALE</div>
+        <img src="tomato.jpeg" alt="Tomatoes" class="product-image">
+        <div class="product-title">Tomatoes</div>
+        <div class="product-price">₹70/KG</div>
+        <button onclick="addToCart('Tomatoes', 70)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="sale-badge">SALE</div>
+        <img src="wheet.jpg" alt="wheet" class="product-image">
+        <div class="product-title">Wheet</div>
+        <div class="product-price">₹60/KG</div>
+        <button onclick="addToCart('Wheet', 60)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="sale-badge">SALE</div>
+        <img src="rice.jpg" alt="rice" class="product-image">
+        <div class="product-title">Rice</div>
+        <div class="product-price">₹40/KG</div>
+        <button onclick="addToCart('Rice', 40)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="sale-badge">SALE</div>
+        <img src="potato.jpeg" alt="potato" class="product-image">
+        <div class="product-title">Potato</div>
+        <div class="product-price">₹50/KG</div>
+        <button onclick="addToCart('Potato', 50)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="sale-badge">SALE</div>
+        <img src="onion.jpeg" alt="onion" class="product-image">
+        <div class="product-title">Onion</div>
+        <div class="product-price">₹45/KG</div>
+        <button onclick="addToCart('Onion', 45)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="sale-badge">SALE</div>
+        <img src="almod.jpeg" alt="Almonds" class="product-image">
+        <div class="product-title">Almonds</div>
+        <div class="product-price">₹209/KG</div>
+        <button onclick="addToCart('Almonds', 209)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="sale-badge">SALE</div>
+        <img src="pinea.jpeg" alt="Pineapple" class="product-image">
+        <div class="product-title">Pineapple</div>
+        <div class="product-price">₹125/KG</div>
+        <button onclick="addToCart('Pineapple', 125)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+        <div class="sale-badge">SALE</div>
+        <img src="beet.jpeg" alt="Beetroot" class="product-image">
+        <div class="product-title">Beetroot</div>
+        <div class="product-price">₹60/KG</div>
+        <button onclick="addToCart('Beetroot', 60)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="sale-badge">SALE</div>
+      <img src="ginger.jpg" alt="ginger" class="product-image">
+      <div class="product-title">Ginger</div>
+      <div class="product-price">₹160/KG</div>
+      <button onclick="addToCart('Ginger', 160)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="sale-badge">SALE</div>
+      <img src="gc.jpeg" alt="green chilly" class="product-image">
+      <div class="product-title">Green chilly</div>
+      <div class="product-price">₹30/KG</div>
+      <button onclick="addToCart('Green chilly', 30)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="sale-badge">SALE</div>
+      <img src="crt.jpeg" alt="Carrot" class="product-image">
+      <div class="product-title">Carrot</div>
+      <div class="product-price">₹30/KG</div>
+      <button onclick="addToCart('Carrot', 30)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="sale-badge">SALE</div>
+      <img src="apl.jpeg" alt="Apple" class="product-image">
+      <div class="product-title">Apple</div>
+      <div class="product-price">₹30/KG</div>
+      <button onclick="addToCart('Apple', 30)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="sale-badge">SALE</div>
+      <img src="banana.jpeg" alt="banana" class="product-image">
+      <div class="product-title">Banana</div>
+      <div class="product-price">₹25/KG</div>
+      <button onclick="addToCart('Banana', 25)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="sale-badge">SALE</div>
+      <img src="corn.jpeg" alt="corn" class="product-image">
+      <div class="product-title">Corn</div>
+      <div class="product-price">₹10/pcs</div>
+      <button onclick="addToCart('Corn', 10)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="sale-badge">SALE</div>
+      <img src="green-beans-3.jpg" alt="Green Beans" class="product-image">
+      <div class="product-title">Green Beans</div>
+      <div class="product-price">₹25/KG</div>
+      <button onclick="addToCart('Green Beans', 25)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+    <div class="product-card">
+      <div class="sale-badge">SALE</div>
+      <img src="corider.jpg" alt="Coriander" class="product-image">
+      <div class="product-title">Coriander</div>
+      <div class="product-price">₹10/pcs</div>
+      <button onclick="addToCart('Coriander', 10)" class="add-to-cart-btn">Add to cart</button>
+    </div>
+
+  </div>
+</div>
+<br>
+
+<script>
+// Cart logic
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function addToCart(name, price) {
+    let found = cart.find(item => item.name === name);
+    if (found) {
+        found.quantity += 1;
+    } else {
+        cart.push({ name, price, quantity: 1 });
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(name + " added to cart!");
+}
+
+// Read products.csv, update existing products, and add new products
+async function applyCSVProducts() {
+    try {
+        const res = await fetch('products.csv');
+        if (!res.ok) return;
+
+        const csvText = await res.text();
+        const rows = csvText.split('\n').map(r => r.split(','));
+        const headers = rows.shift().map(h => h.trim().toLowerCase());
+
+        const map = {};
+        rows.forEach(r => {
+            const obj = {};
+            r.forEach((val, i) => obj[headers[i]] = val.trim());
+            if (obj.name && obj.price) map[obj.name.toLowerCase()] = obj.price;
+        });
+
+        const container = document.getElementById('product-list');
+        const existingTitles = Array.from(container.querySelectorAll('.product-title'))
+            .map(el => el.textContent.trim().toLowerCase());
+
+        rows.forEach(r => {
+            const product = {};
+            r.forEach((val, i) => product[headers[i]] = val.trim());
+            const key = product.name.toLowerCase();
+            const price = Number(product.price);
+            const unit = product.unit ? product.unit : "/KG";
+
+            if (existingTitles.includes(key)) {
+                // Update existing product price
+                const card = Array.from(container.querySelectorAll('.product-card'))
+                    .find(c => c.querySelector('.product-title').textContent.trim().toLowerCase() === key);
+                if (card) {
+                    card.querySelector('.product-price').textContent = `₹${price}${unit}`;
+                    card.querySelector('.add-to-cart-btn').setAttribute('onclick', `addToCart('${product.name.replace(/'/g,"\\'")}', ${price})`);
+                }
+            } else {
+                // Add new product dynamically
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="sale-badge">SALE</div>
+                    <img src="${product.image ? product.image : 'placeholder.jpg'}" alt="${product.name}" class="product-image">
+                    <div class="product-title">${product.name}</div>
+                    <div class="product-price">₹${price}${unit}</div>
+                    <button onclick="addToCart('${product.name.replace(/'/g,"\\'")}', ${price})" class="add-to-cart-btn">Add to cart</button>
+                `;
+                container.appendChild(card);
+            }
+        });
+
+        console.log('Products updated from products.csv');
+    } catch (err) {
+        console.error('Error updating products from CSV:', err);
+    }
+}
+
+applyCSVProducts();
+</script>
+
+<footer>
+  <p>Crop Connect</p>
+  <p><a href="mailto:nagendrappagowda61@gmail.com">nagendrappagowda61@gmail.com</a></p>
+</footer>
+
+</body>
+</html>

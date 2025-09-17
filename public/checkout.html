@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #2ecc71;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+    #cart-count {
+      background: #e74c3c;
+      color: white;
+      font-size: 12px;
+      padding: 3px 7px;
+      border-radius: 50%;
+      margin-left: 6px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #27ae60;
+    }
+
+    /* Order summary */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    thead {
+      background: #27ae60;
+      color: white;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    #total {
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 10px;
+      color: #27ae60;
+    }
+
+    /* Form */
+    form {
+      margin-top: 20px;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      background: #27ae60;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn:hover {
+      background: #219150;
+    }
+
+    .btn-orders {
+      background: #f39c12;
+    }
+    .btn-orders:hover {
+      background: #d68910;
+    }
+
+    .success {
+      color: #27ae60;
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy</a>
+    <a href="cart.html">Cart 🛒 <span id="cart-count">0</span></a>
+    <a href="checkout.html">Checkout</a>
+    <a href="orders.html">Orders</a>
+  </nav>
+
+  <div class="container">
+    <h2>Checkout</h2>
+
+    <!-- Order Summary -->
+    <h3>Order Summary</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price (₹)</th>
+          <th>Quantity</th>
+          <th>Subtotal (₹)</th>
+        </tr>
+      </thead>
+      <tbody id="orderSummary"></tbody>
+    </table>
+    <p id="total">Total: ₹0.00</p>
+
+    <!-- Checkout Form -->
+    <h3>Shipping Details</h3>
+    <form id="checkoutForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="address">Address</label>
+      <textarea id="address" rows="3" required></textarea>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" required>
+
+      <label for="payment">Payment Method</label>
+      <select id="payment" required>
+        <option value="">Select</option>
+        <option value="COD">Cash on Delivery</option>
+        <option value="Card">Credit/Debit Card</option>
+        <option value="UPI">UPI</option>
+      </select>
+
+      <button type="submit" class="btn">Place Order</button>
+    </form>
+
+    <!-- Success Message -->
+    <p id="successMessage" class="success" style="display:none;">
+      ✅ Your order has been placed successfully!
+      <br>
+      <a href="orders.html" class="btn btn-orders" style="margin-top:10px; display:inline-block;">View Orders</a>
+    </p>
+  </div>
+
+  <script>
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let count = cart.reduce((sum, item) => sum + Number(item.quantity), 0);
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    function renderSummary(cartData) {
+      let cart = cartData || JSON.parse(localStorage.getItem('cart')) || [];
+      let body = document.getElementById('orderSummary');
+      body.innerHTML = "";
+      let total = 0;
+
+      cart.forEach(item => {
+        let name = item.name || item.itemName;
+        let price = Number(item.price);
+        let quantity = Number(item.quantity);
+        let subtotal = price * quantity;
+        total += subtotal;
+
+        let row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${name}</td>
+          <td>₹${price.toFixed(2)}</td>
+          <td>${quantity}</td>
+          <td>₹${subtotal.toFixed(2)}</td>
+        `;
+        body.appendChild(row);
+      });
+
+      document.getElementById('total').textContent = "Total: ₹" + total.toFixed(2);
+      updateCartCount();
+    }
+
+    // Initial render from cart
+    renderSummary();
+
+    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      if(cart.length === 0) return;
+
+      // Normalize items
+      let items = cart.map(item => ({
+        name: item.name || item.itemName,
+        price: Number(item.price),
+        quantity: Number(item.quantity)
+      }));
+
+      let order = {
+        date: new Date().toLocaleString(),
+        name: document.getElementById('name').value,
+        address: document.getElementById('address').value,
+        phone: document.getElementById('phone').value,
+        payment: document.getElementById('payment').value,
+        items: items,
+        total: items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+      };
+
+      // Save order in localStorage
+      let orders = JSON.parse(localStorage.getItem('orders')) || [];
+      orders.push(order);
+      localStorage.setItem('orders', JSON.stringify(orders));
+
+      // Render summary from the saved items BEFORE clearing cart
+      renderSummary(items);
+
+      // Clear cart after saving
+      localStorage.removeItem('cart');
+
+      // Hide form, show success
+      document.getElementById('checkoutForm').style.display = "none";
+      document.getElementById('successMessage').style.display = "block";
+
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>
